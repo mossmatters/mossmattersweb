@@ -1,0 +1,21 @@
+current directory: /Users/joh97948/mossmattersweb/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+/Users/joh97948/.rubies/ruby-3.2.9/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/joh97948/mossmattersweb/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251116-68351-msdx13 sitelibdir\=./.gem.20251116-68351-msdx13 clean
+
+current directory: /Users/joh97948/mossmattersweb/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251116-68351-msdx13 sitelibdir\=./.gem.20251116-68351-msdx13
+compiling cparse.c
+linking shared-object racc/cparse.bundle
+ld: warning: search path '/opt/homebrew/opt/gdbm/lib' not found
+ld: warning: search path '/opt/homebrew/opt/gdbm/lib' not found
+ld: warning: search path '/opt/homebrew/opt/gdbm/lib' not found
+
+current directory: /Users/joh97948/mossmattersweb/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251116-68351-msdx13 sitelibdir\=./.gem.20251116-68351-msdx13 install
+/usr/bin/install -c -m 0755 cparse.bundle ./.gem.20251116-68351-msdx13/racc
+
+current directory: /Users/joh97948/mossmattersweb/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251116-68351-msdx13 sitelibdir\=./.gem.20251116-68351-msdx13 clean

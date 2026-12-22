@@ -1,0 +1,248 @@
+{% extends "index.html" %}
+
+{% block title %}{{ page.title }}{% endblock title %}
+
+{% block canonical_url %}
+<link href="{{ SITEURL }}/{{ page.url }}" rel="canonical" />
+{% endblock canonical_url %}
+
+{# <!-- Choosing cover image --> #}
+{% if page.cover %}
+  {% if page.cover|lower|truncate(4, True, '') == "http" %}
+    {% set selected_cover = page.cover %}
+  {% elif page.cover.startswith('/') %}
+    {% set selected_cover = SITEURL+page.cover %}
+  {% else %}
+    {% set selected_cover = SITEURL+"/"+page.cover %}
+  {% endif %}
+{% elif page.og_image %}
+  {% if page.og_image|lower|truncate(4, True, '') == "http" %}
+    {% set selected_cover = page.og_image %}
+  {% elif page.og_image.startswith('/') %}
+    {% set selected_cover = SITEURL+page.og_image %}
+  {% else %}
+    {% set selected_cover = SITEURL+"/"+page.og_image %}
+  {% endif %}
+{% elif HEADER_COVER %}
+  {% if HEADER_COVER|lower|truncate(4, True, '') == "http" %}
+    {% set selected_cover = HEADER_COVER %}
+  {% elif HEADER_COVER.startswith('/') %}
+    {% set selected_cover = SITEURL+HEADER_COVER %}
+  {% else %}
+    {% set selected_cover = SITEURL+"/"+HEADER_COVER %}
+  {% endif %}
+{% elif HOME_COVER %}
+  {% if HOME_COVER|lower|truncate(4, True, '') == "http" %}
+    {% set selected_cover = HOME_COVER %}
+  {% elif HOME_COVER.startswith('/') %}
+    {% set selected_cover = SITEURL+HOME_COVER %}
+  {% else %}
+    {% set selected_cover = SITEURL+"/"+HOME_COVER %}
+  {% endif %}
+{% elif page.color %}
+  {% set selected_color = page.color %}
+{% elif HEADER_COLOR %}
+  {% set selected_color = HEADER_COLOR %}
+{% endif %}
+
+{% block header %}
+  {% if page.save_as == 'index.html' %}
+    <!-- Minimal top bar with Menu button and bottom spacing (no huge cover banner) -->
+    <nav id="navigation" style="padding: 1.5rem 2rem 3.5rem 2rem; max-width: 960px; margin: 0 auto 2rem auto;">
+      {% if MENUITEMS %}
+        <span id="menu-button" class="nav-button">
+          <a class="menu-button" style="color: #222; border-color: #ccc;"><i class="ic ic-menu"></i> Menu</a>
+        </span>
+      {% endif %}
+    </nav>
+  {% else %}
+    <!-- Keep Attila's original header for other static pages (About, Join, etc.) -->
+    <header id="post-header" {% if page.cover %}class="has-cover"{% elif HOME_COVER %}class="has-cover"{% endif %}>
+      <div class="inner">
+        <nav id="navigation">
+          {% if MENUITEMS %}
+            <span id="menu-button" class="nav-button">
+              <a class="menu-button"><i class="ic ic-menu"></i> Menu</a>
+            </span>
+          {% endif %}
+        </nav>
+        <h1 class="post-title">{{ page.title }}</h1>
+        {% if page.cover %}
+          <div class="post-cover cover" style="background-image: url('{{ SITEURL }}{{ page.cover }}')"></div>
+        {% elif HOME_COVER %}
+          <div class="post-cover cover" style="background-image: url('{{ SITEURL }}{{ HOME_COVER }}')"></div>
+        {% elif HOME_COLOR %}
+          <div class="post-cover cover" style="background-color: {{ HOME_COLOR }}"></div>
+        {% endif %}
+      </div>
+    </header>
+  {% endif %}
+{% endblock header %}
+
+{% block content %}
+  <!-- Post content -->
+  <main class="content" role="main">
+      <article class="post">
+      <div class="inner">
+                  <section class="post-content">
+          {{ page.content }}
+        </section>
+
+        {% if page.save_as == 'index.html' %}
+          <style>
+                      /* Widen the home page container so 3-column preview cards have room to breathe */
+            .post .inner {
+              max-width: 1100px;
+            }
+            .home-preview-grid {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 2rem;
+              margin: 2rem 0;
+            }
+            @media (max-width: 900px) {
+              .home-preview-grid {
+                grid-template-columns: 1fr;
+              }
+            }
+            .home-preview-card {
+              border: 1px solid #e5e5e5;
+              border-radius: 8px;
+              padding: 1.6rem;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              background: #fafafa;
+            }
+            .home-preview-card h4 {
+              font-size: 1.65rem;
+              line-height: 1.35;
+              margin: 0 0 0.6rem 0;
+            }
+            .home-preview-card .card-meta {
+              font-size: 1.3rem;
+              line-height: 1.4;
+              color: #555;
+              margin-bottom: 0.85rem;
+              display: block;
+            }
+            .home-preview-card p {
+              font-size: 1.4rem;
+              line-height: 1.5;
+              margin: 0;
+            }
+            .home-preview-card img.card-thumb {
+              width: 100%;
+              height: 165px;
+              object-fit: cover;
+              border-radius: 5px;
+              margin-bottom: 1rem;
+            }
+
+          </style>
+
+          <hr>
+
+          <!-- Recent Blog Posts (2 rows of 3 = 6 posts) -->
+          <section class="post-content">
+            <h2>Recent Blog Posts</h2>
+            {% set blog_posts = dates | selectattr('category.name', 'equalto', 'blog') | list %}
+            <div class="home-preview-grid">
+              {% for article in blog_posts[:6] %}
+                <div class="home-preview-card">
+                  <div>
+                    {% if article.image %}
+                      <img class="card-thumb" src="{{ SITEURL }}{{ article.image }}" alt="{{ article.title }}">
+                    {% endif %}
+                    <h4><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h4>
+                    <span class="card-meta">{{ article.locale_date }}</span>
+                    <p>{{ article.summary | striptags | truncate(120) }}</p>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <p><a href="{{ SITEURL }}/blog/"><strong>View all blog posts &rarr;</strong></a></p>
+          </section>
+
+          <hr>
+
+          <!-- Recent Papers (2 rows of 3 = 6 papers) -->
+          <section class="post-content">
+            <h2>Recent Papers</h2>
+            {% set paper_posts = dates | selectattr('category.name', 'equalto', 'paper') | list %}
+            <div class="home-preview-grid">
+              {% for article in paper_posts[:6] %}
+                <div class="home-preview-card">
+                  <div>
+                    {% if article.image %}
+                      <img class="card-thumb" src="{{ SITEURL }}{{ article.image }}" alt="{{ article.shortref if article.shortref is defined else article.title }}">
+                    {% endif %}
+                    <h4><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h4>
+                    <span class="card-meta">
+                      {% if article.shortref is defined %}{{ article.shortref }}{% elif article.paper_authors %}{{ article.paper_authors }} ({{ article.year if article.year is defined else article.date.year }}){% endif %}{% if article.journal %} &mdash; <em>{{ article.journal }}</em>{% endif %}
+                    </span>
+                  </div>
+                  <p style="margin-top: 0.75rem;">
+                    {% if article.doi %}
+                      <a href="https://doi.org{{ article.doi }}" target="_blank">[DOI]</a>
+                    {% endif %}
+                    {% if article.github %}
+                      <a href="https://github.com{{ article.github }}" target="_blank">[GitHub]</a>
+                    {% endif %}
+                  </p>
+                </div>
+              {% endfor %}
+            </div>
+            <p><a href="{{ SITEURL }}/paper/"><strong>View all papers &rarr;</strong></a></p>
+          </section>
+        {% endif %}
+
+
+      </div>
+      </article>
+  </main>
+{% endblock content %}
+
+
+{% block scripts %}
+{{ super() }}
+<script>
+  $(document).ready(function () {
+    var viewport = $(window);
+    var post = $('.post-content');
+    // Responsive videos with fitVids
+    post.fitVids();
+    // Format code blocks and add line numbers
+    function codestyling() {
+      $('pre code').each(function(i, e) {
+        // Code highlight
+        hljs.highlightElement(e);
+        // No lines for plain text blocks
+        if (!$(this).hasClass('language-text')) {
+          var code = $(this);
+          // Calculate amount of lines
+          var lines = code.html().split(/\n(?!$)/g).length;
+          var numbers = [];
+          if (lines > 1) {
+            lines++;
+          }
+          for (i = 1; i < lines; i++) {
+            numbers += '<span class="line" aria-hidden="true">' + i + '</span>';
+          }
+          code.parent().append('<div class="lines">' + numbers + '</div>');
+        }
+      });
+    }
+
+    // Format code blocks only
+    function codestylingWithoutLineNumbers() {
+      $(".highlight pre").each(function(i, e) {
+        // Code highlight
+        hljs.highlightElement(e);
+      });
+    }
+
+    codestylingWithoutLineNumbers();
+  });
+</script>
+{% endblock %}

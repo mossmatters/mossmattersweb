@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}{{ SITENAME }}{% if SITESUBTITLE %} - {{ SITESUBTITLE }}{% endif %}{% endblock %}
+
+{% block header %}
+  <!-- Page Header matching Attila's layout -->
+  <header id="post-header" class="has-cover">
+    <div class="inner">
+      <nav id="navigation">
+        {% if MENUITEMS %}
+          <span id="menu-button" class="nav-button">
+            <a class="menu-button"><i class="ic ic-menu"></i> Menu</a>
+          </span>
+        {% endif %}
+      </nav>
+      <h1 class="post-title">{{ SITENAME }}</h1>
+      {% if SITESUBTITLE %}
+        <span class="post-meta">{{ SITESUBTITLE }}</span>
+      {% endif %}
+      {% if HOME_COVER %}
+        <div class="post-cover cover" style="background-image: url('{{ SITEURL }}{{ HOME_COVER }}')"></div>
+      {% elif HOME_COLOR %}
+        <div class="post-cover cover" style="background-color: {{ HOME_COLOR }}"></div>
+      {% endif %}
+    </div>
+  </header>
+{% endblock header %}
+
+{% block content %}
+  <main class="content" role="main">
+    <article class="post">
+      <div class="inner">
+        <!-- 1. Welcome Text from home.md -->
+        <section class="post-content">
+          {{ page.content }}
+        </section>
+
+        <hr style="margin: 3rem 0;">
+
+      <!-- 2. Recent Blog Posts Section -->
+        <section class="home-recent-posts" style="margin-bottom: 3rem;">
+          <h2>Recent Blog Posts</h2>
+          {% set blog_posts = dates | selectattr('category.name', 'equalto', 'blog') | list %}
+          {% if blog_posts %}
+            {% for article in blog_posts[:3] %}
+              <div style="margin-bottom: 1.5rem;">
+                <h3 style="margin-bottom: 0.25rem;">
+                  <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+                </h3>
+                <small style="color: #666;">{{ article.locale_date }}</small>
+                <p style="margin-top: 0.5rem;">{{ article.summary | striptags | truncate(180) }}</p>
+              </div>
+            {% endfor %}
+            <p><a href="{{ SITEURL }}/blog/"><strong>View all blog posts &rarr;</strong></a></p>
+          {% else %}
+            <p>No blog posts found.</p>
+          {% endif %}
+        </section>
+
+        <hr style="margin: 3rem 0;">
+
+        <!-- 3. Recent Papers Section -->
+        <section class="home-recent-papers">
+          <h2>Recent Papers</h2>
+          {% set paper_posts = dates | selectattr('category.name', 'equalto', 'paper') | list %}
+          {% if paper_posts %}
+            {% for article in paper_posts | sort(attribute='year', reverse=True) %}
+              {% if loop.index <= 3 %}
+                <div style="margin-bottom: 1.5rem;">
+                  <h3 style="margin-bottom: 0.25rem;">
+                    <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+                  </h3>
+                  <p style="margin: 0.25rem 0;">
+                    {{ article.paper_authors }} ({{ article.year }}). <em>{{ article.journal }}</em>.
+                  </p>
+                  <p style="margin: 0.25rem 0;">
+                    {% if article.doi %}
+                      <a href="https://doi.org{{ article.doi }}" target="_blank">[DOI: {{ article.doi }}]</a>
+                    {% endif %}
+                    {% if article.github %}
+                      <a href="https://github.com{{ article.github }}" target="_blank">[GitHub]</a>
+                    {% endif %}
+                  </p>
+                </div>
+              {% endif %}
+            {% endfor %}
+            <p><a href="{{ SITEURL }}/paper/"><strong>View all papers &rarr;</strong></a></p>
+          {% else %}
+            <p>No papers listed yet.</p>
+          {% endif %}
+        </section>
+
+      </div>
+    </article>
+  </main>
+{% endblock content %}

@@ -1,0 +1,19 @@
+Migrating from Jekyll to Pelican for mossmattersweb
+
+1. stash the old branch and activate new branch for the migration
+
+git branch jekyll
+git switch -c pelican
+
+2. Install pelican using pip
+pip install "pelican[markdown]" pelican-yaml-metadata
+pip install git+https://github.com/arulrajnet/attila.git@master
+
+3. move some files
+mkdir -p content/pages
+git mv team papers protocols herbarium projects news blog assets content/
+
+4. create pelicanconf.py 
+
+5. launch test
+a. first test failed with an error about URL tags, fixed it in pelicanconf

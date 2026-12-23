@@ -1,14 +1,14 @@
 ---
 layout: member
 title: Madison Bullock
-position: PhD Candidate
+position: PhD 2026
 handle: madbullo
 email: madbullo@ttu.edu
 image: /assets/images/team/madison-bullock-2.jpeg
 cv: /assets/pdfs/team/CV_Madison Bullock.pdf
 twitter: MadiRaiBullock
 github: madisonbullock
-alum: false
+alum: true
 ---
 Hi, my name is Madison, and I started my Ph.D. program in Biological Sciences at
 Texas Tech University under Dr. Matt Johnson in the Fall of 2021. Growing up, my
@@ -39,3 +39,5 @@ informativeness of targeted sequencing. I intend for these methods to benefit pl
 conservation through increasing access to scientific resources when financial
 resources are limited. In my spare time, I enjoy hanging out with my family,
 spending time in my garden, and hiking (mostly to look at the plants).
+
+*Madison successfully defended her PhD in Fall 2026 and is currently a post-doctoral researcher in the lab of Dr. Carrie Olson-Manning, Augustana University*

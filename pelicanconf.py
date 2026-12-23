@@ -33,13 +33,11 @@ MENUITEMS = (
     ('Home', '/'),
     ('Team', '/team/'),
     ('Papers', '/paper/'),
-    ('Projects', '/projects/'),
-    ('Protocols', '/protocols/'),
+    ('Projects', '/research/'),
+    ('Protocols', '/protocol/'),
     ('Herbarium', '/herbarium/'),
     ('News', '/blog/'),
-    ('About', '/about/'),
-    ('Join', '/join/'),
-)
+ )
 
 
 
@@ -82,8 +80,8 @@ AUTHORS_SAVE_AS = 'authors/index.html'
 TAG_URL = 'tag/{slug}/'
 TAG_SAVE_AS = 'tag/{slug}/index.html'
 
-AUTHOR_URL = 'author/{slug}/'
-AUTHOR_SAVE_AS = 'author/{slug}/index.html'
+AUTHOR_URL = ''
+AUTHOR_SAVE_AS = ''
 
 
 # --- 5. Static Assets & Pagination ---

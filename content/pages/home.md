@@ -15,6 +15,6 @@ As the name of the site implies, a lot of our work has been on bryophytes. Howev
 
 Our research frequently involves the adaptation of bioinformatics tools to address questions in non-model organisms. Our work includes <a href="http://github.com/mossmatters/hybpiper">HybPiper</a>, a pipeline for processing targeted sequence data for phylogenetics, and <a href="http://github.com/mossmatters/phyloscripts/phypartspiecharts">PhyPartsPieCharts</a>, a data visualization tool for bipartition analysis in phylogenomic data.
 
-# [Interested in Joining the Lab? Start Here!](/join.html)
+# [Interested in Joining the Lab? Start Here!](/join/)
 
-### [About this site](/about.html)
+### [About this site](/about/)

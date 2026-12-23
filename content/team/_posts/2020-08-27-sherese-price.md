@@ -1,7 +1,7 @@
 ---
 layout: member
 title: Sherese Price
-position: M.S. Student
+position: MS 2023
 handle: shereseprice
 image:  /assets/images/team/sherese-price.jpg
 alum: true

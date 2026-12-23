@@ -1,13 +1,11 @@
 ---
 layout: post
 title: "Join Our Lab!"
-description: "Join us"
-join: true
+description: "Join the lab"
+slug: join
 category:
 tags: []
 ---
-{% include JB/setup %}
-
 ## Opportunties to Join the Johnson Lab
 
 <a name="purpose"></a>

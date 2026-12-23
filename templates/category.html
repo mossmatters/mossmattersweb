@@ -78,6 +78,7 @@
         padding: 1.75rem 1.25rem;
         text-align: center;
         background: #fafafa;
+        
       }
       .team-card img {
         width: 170px;
@@ -103,51 +104,123 @@
         margin: 0;
         word-break: break-word;
       }
-      
-            .alumni-list {
-        list-style: none;
-        padding: 0;
-        margin: 1rem 0 3rem 0;
-      }
-      .alumni-list li {
-        padding: 0.75rem 0;
-        border-bottom: 1px solid #eee;
-        font-size: 1.5rem;
-      }
 
+      /* Compact 3-column Alumni Cards */
+      .alumni-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin: 1rem 0 2.5rem 0;
+      }
+      @media (max-width: 768px) {
+        .alumni-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .alumni-card {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        background: #fafafa;
+      }
+      .alumni-card img {
+        width: 64px;
+        height: 64px;
+        min-width: 64px;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      .alumni-card h4 {
+        font-size: 1.5rem;
+        line-height: 1.25;
+        margin: 0 0 0.25rem 0;
+      }
+      .alumni-card p {
+        font-size: 1.25rem;
+        line-height: 1.35;
+        color: #555;
+        margin: 0;
+      }
     </style>
+
+    {# Reusable macro so all 3 alumni groups share identical card markup #}
+    {% macro render_alumni_group(group_title, member_list) %}
+      {% if member_list %}
+        <h3>{{ group_title }}</h3>
+        <div class="alumni-grid">
+          {% for article in member_list %}
+            <div class="alumni-card">
+              {% if article.image %}
+                <img src="{{ SITEURL }}{{ article.image }}" alt="{{ article.title }}">
+              {% endif %}
+             <div>
+              <h4><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h4>
+              {% if article.position %}
+                <p>{{ article.position }}</p>
+              {% endif %}
+              {% if article.cv %}
+                <p style="margin-top: 0.25rem;">
+                  <a href="{{ SITEURL }}{{ article.cv | replace(' ', '%20') }}" target="_blank">[CV]</a>
+                </p>
+              {% endif %}
+            </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endmacro %}
 
     <article class="post">
       <div class="inner">
         <section class="post-content">
           <h2>Current Members</h2>
-          {# Sort oldest-first so the PI (2017-09-12-matt-johnson.md) appears first #}
           <div class="team-grid">
             {% for article in articles | reverse if not article.alum %}
               <div class="team-card">
                 {% if article.image %}
                   <img src="{{ SITEURL }}{{ article.image }}" alt="{{ article.title }}">
                 {% endif %}
-                <h3><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
-                {% if article.position %}
-                  <p class="team-role">{{ article.position }}</p>
-                {% endif %}
-                {% if article.email %}
-                  <p class="team-email"><a href="mailto:{{ article.email }}">{{ article.email }}</a></p>
-                {% endif %}
-              </div>
+				<h3><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
+              {% if article.position %}
+                <p class="team-role">{{ article.position }}</p>
+              {% endif %}
+              {% if article.email %}
+                <p class="team-email"><a href="mailto:{{ article.email }}">{{ article.email }}</a></p>
+              {% endif %}
+              {% if article.cv %}
+                <p class="team-email" style="margin-top: 0.35rem;">
+                  <a href="{{ SITEURL }}{{ article.cv | replace(' ', '%20') }}" target="_blank">[CV]</a>
+                </p>
+              {% endif %}              </div>
             {% endfor %}
           </div>
 
           <h2>Lab Alumni</h2>
-          <ul class="alumni-list">
-            {% for article in articles if article.alum %}
-              <li>
-                <a href="{{ SITEURL }}/{{ article.url }}"><strong>{{ article.title }}</strong></a>
-                {% if article.position %} &mdash; {{ article.position }}{% endif %}
-              </li>
-            {% endfor %}
-          </ul>
+          {% set postdocs = [] %}
+          {% set grads = [] %}
+          {% set undergrads = [] %}
+          {% set other_alumni = [] %}
+
+          {% for article in articles if article.alum %}
+            {% set pos = (article.position or '') | lower %}
+            {% if 'postdoc' in pos or 'post-doc' in pos %}
+              {% set _ = postdocs.append(article) %}
+            {% elif 'ph.d' in pos or 'phd' in pos or 'm.s.' in pos or 'ms ' in pos or 'master' in pos or 'doctoral' in pos %}
+              {% set _ = grads.append(article) %}
+            {% elif 'undergraduate' in pos or 'scholar' in pos or 'reu' in pos or 'b.s.' in pos or 'student' in pos %}
+              {% set _ = undergrads.append(article) %}
+            {% else %}
+              {% set _ = other_alumni.append(article) %}
+            {% endif %}
+          {% endfor %}
+
+          {{ render_alumni_group('Postdoctoral Researchers', postdocs) }}
+          {{ render_alumni_group('Graduate Students', grads) }}
+          {{ render_alumni_group('Undergraduate Researchers', undergrads) }}
+          {{ render_alumni_group('Other Alumni', other_alumni) }}
         </section>
       </div>
     </article>

@@ -1,7 +1,7 @@
 ---
 layout: member
 title: Aman Pruthi
-position: M.S. Student
+position: MS 2021
 handle: amanpruthi
 email: aman.pruthi@ttu.edu
 image: /assets/images/team/aman-pruthi.jpg

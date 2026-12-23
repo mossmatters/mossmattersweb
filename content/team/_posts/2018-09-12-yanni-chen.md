@@ -1,7 +1,7 @@
 ---
 layout: member
 title: Yanni Chen
-position: Ph.D. Student
+position: Ph.D. 2022
 handle: yannichen
 email: yanni.chen@ttu.edu
 twitter: chenyanniii

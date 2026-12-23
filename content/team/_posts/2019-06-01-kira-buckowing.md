@@ -1,7 +1,7 @@
 ---
 layout: member
 title: Kira Buckowing
-position: Master's Student
+position: MS 2019
 handle: kbuckowi
 image: /assets/images/team/kira-buckowing.jpeg
 alum: true

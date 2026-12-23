@@ -1,7 +1,7 @@
 ---
 layout: member
 title: Mara Hosaka
-position: Masters Student
+position: MS 2025
 handle: marahosaka
 email: 
 image: /assets/images/team/Mara-Hosaka.jpeg

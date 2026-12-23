@@ -1,7 +1,7 @@
 ---
 layout: member
 title: Lindsay Williams
-position: Ph.D. Student
+position: MS 2024
 handle: lindsaywilliams
 email: lindsay.williams@ttu.edu
 twitter: lindsawi

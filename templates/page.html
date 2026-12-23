@@ -46,38 +46,29 @@
 {% endif %}
 
 {% block header %}
+  <!-- Minimal top bar with Menu button -->
+  <nav id="navigation" style="padding: 1.5rem 2rem 2rem 2rem; max-width: 1100px; margin: 0 auto;">
+    {% if MENUITEMS %}
+      <span id="menu-button" class="nav-button">
+        <a class="menu-button" style="color: #222; border-color: #ccc;"><i class="ic ic-menu"></i> Menu</a>
+      </span>
+    {% endif %}
+  </nav>
+
   {% if page.save_as == 'index.html' %}
-    <!-- Minimal top bar with Menu button and bottom spacing (no huge cover banner) -->
-    <nav id="navigation" style="padding: 1.5rem 2rem 3.5rem 2rem; max-width: 960px; margin: 0 auto 2rem auto;">
-      {% if MENUITEMS %}
-        <span id="menu-button" class="nav-button">
-          <a class="menu-button" style="color: #222; border-color: #ccc;"><i class="ic ic-menu"></i> Menu</a>
-        </span>
-      {% endif %}
-    </nav>
+    <!-- Home Page Banner Image -->
+    <div style="max-width: 1100px; margin: 0 auto 2.5rem auto; padding: 0 2rem;">
+      <img src="{{ SITEURL }}/assets/images/home-banner.jpg"
+           alt="{{ SITENAME }}"
+           style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 8px; display: block;">
+    </div>
   {% else %}
-    <!-- Keep Attila's original header for other static pages (About, Join, etc.) -->
-    <header id="post-header" {% if page.cover %}class="has-cover"{% elif HOME_COVER %}class="has-cover"{% endif %}>
-      <div class="inner">
-        <nav id="navigation">
-          {% if MENUITEMS %}
-            <span id="menu-button" class="nav-button">
-              <a class="menu-button"><i class="ic ic-menu"></i> Menu</a>
-            </span>
-          {% endif %}
-        </nav>
-        <h1 class="post-title">{{ page.title }}</h1>
-        {% if page.cover %}
-          <div class="post-cover cover" style="background-image: url('{{ SITEURL }}{{ page.cover }}')"></div>
-        {% elif HOME_COVER %}
-          <div class="post-cover cover" style="background-image: url('{{ SITEURL }}{{ HOME_COVER }}')"></div>
-        {% elif HOME_COLOR %}
-          <div class="post-cover cover" style="background-color: {{ HOME_COLOR }}"></div>
-        {% endif %}
-      </div>
-    </header>
+    <div style="max-width: 960px; margin: 1.5rem auto 2rem auto; padding: 0 2rem;">
+      <h1 style="font-size: 3.2rem; margin: 0; color: #111;">{{ page.title }}</h1>
+    </div>
   {% endif %}
 {% endblock header %}
+
 
 {% block content %}
   <!-- Post content -->

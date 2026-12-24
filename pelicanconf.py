@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 AUTHOR = 'Matt Johnson'
-SITENAME = 'The Johnson Lab'
+SITENAME = 'Mossmatters Lab'
 SITESUBTITLE = 'Plant Evolutionary Genomics & Bryophyte Biology'
 SITEURL = ''  # Leave blank for local development; set to 'https://mossmatters.com' in publishconf.py
 
@@ -23,7 +23,7 @@ INDEX_SAVE_AS = ''  # Prevents the default all-posts feed from overwriting index
 
 # Attila Header & Appearance
 # Set to a path in your assets folder (e.g., '/assets/images/banner.jpg') or use a solid color:
-HOME_COVER = '/assets/images/banner.jpg'
+HOME_COVER = '/assets/images/home-banner.jpg'
 HOME_COLOR = '#2e5a44'  # Fallback moss-green header color if HOME_COVER isn't found
 
 # --- 2. Navigation Menu ---
@@ -39,11 +39,7 @@ MENUITEMS = (
     ('News', '/blog/'),
  )
 
-
-
-SOCIAL = (
-    ('github', 'https://github.com'),
-)
+RELATIVE_URLS = False
 
 # --- 3. Parsing Your Jekyll Folders & YAML Front Matter ---
 PLUGINS = ['yaml_metadata']

@@ -9,7 +9,7 @@ author_handle: mossmatters
 
 # Angiosperms353 PopGen
 
-Our lab has a new preprint, "On the potential of Angiosperms353 for Population Genomics." The paper is the first for undergraduate (and first author!) [Madeline Slimp]({{ site.baseurl }}{% link team/_posts/2018-02-14-madeline-slimp.md %}) and Ph.D. Student [Lindsay Williams](({{ site.baseurl }}{% link team/_posts/2020-01-03-Lindsay-Williams.md %})). It is also the first empirical paper entirely produced by our lab at Texas Tech! 
+Our lab has a new preprint, "On the potential of Angiosperms353 for Population Genomics." The paper is the first for undergraduate (and first author!) [Madeline Slimp]({filename}/team/_posts/2018-02-14-madeline-slimp.md) and Ph.D. Student [Lindsay Williams]({filename}/team/_posts/2020-01-03-Lindsay-Williams.md). It is also the first empirical paper entirely produced by our lab at Texas Tech! 
 
 Some highlights include:
 

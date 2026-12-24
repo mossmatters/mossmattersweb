@@ -9,15 +9,18 @@ homepage: false
 
 Are you in need of targeted DNA sequencing using [Angiosperms353](https://arborbiosci.com/products/targeted-ngs/mybaits-predesigned-kits/mybaits-expert-predesigned-panels/mybaits-expert-plant-angiosperms-353/), GoFLAG408, or other probes? Check out our new service, now accepting samples for runs beginning in early 2025!
 
-This service is made possible by several innovative updates to our library workflow by PhD Candidate [Madison Bullock]({{ site.baseurl }}{% link team/_posts/2021-09-01-madison-bullock.md %}), who has done a fantstic job building on our [earlier work to reduce per-sample costs in target capture](http://127.0.0.1:4000/papers/paper/Hale_HybSeq_lowcost.html). 
+This service is made possible by several innovative updates to our library workflow by PhD Candidate [Madison Bullock]({filename}/team/_posts/2021-09-01-madison-bullock.md)
+, who has done a fantstic job building on our [earlier work to reduce per-sample costs in target capture]({filename}/papers/_posts/2020-04-15-Hale_HybSeq_lowcost.md). 
 
-![a](/assets/images/blog/HybSeqServiceFlyer.png){:class="img-responsive"}{:class="img-responsive"}
+![a](/assets/images/blog/HybSeqServiceFlyer.png){:class="img-responsive"}
 
 ## Major Cost Savings for HybSeq
 
 Our major workflow improvement to drastically reduce costs is miniaturization of the Illumina library preparation – we have successful targeted sequencing runs with libraries prepared at 1/10 volume using a [precise liquid handling robot](https://www.sptlabtech.com/products/mosquito/mosquito-hv-genomics). The miniaturization drops the consumable costs for library prep to about $5/sample. When we add in massive multiplexing during sequencing (up to 480 samples per lane of NovaSeq6000 SP), we can keep total consumable costs under $15/sample. The additional upcharge is going to a fund to pay the stipend and tuition supporting a PhD Candidate (Madison) to run the samples.  
 
-Our $30/sample price point includes: 
+**NOTE: In January 2026, increased costs for personnel and reagents required an increase in proce to $50/sample**
+
+Our $50/sample price point includes: 
 
 - Concentration/dilution of initial DNA as needed – ideal submission is at least 100 ng of DNA in at least 30 µL.
 - [NEBNext Ultra II DNA Library preparation](https://www.neb.com/en-us/products/e7645-nebnext-ultra-ii-dna-library-prep-kit-for-illumina) with an insert size goal of 500 bp
@@ -54,7 +57,7 @@ DNA extraction and Bioinformatics support are available for an addiional charge.
 ## How to Order
 For inquiries about our workflow or to get a quote, use the email in the flyer above. 
 
-When you are ready to send samples, we will need at least 100 ng of DNA in at least 30 µL of elution buffer (TE or water). We will send you a sample sheet to keep track of your submission, and we would also need to know whether you would like us to use the [Fragmentase](https://www.neb.com/en-us/products/e6177-nebnext-ultra-ii-fs-dna-library-prep-with-sample-purification-beads) version of the NEB protocol (enzymatic shearing DNA to ~ 500 bp, better for high-molecular weight DNA) or the [non-Fragmentase version](https://www.neb.com/en-us/products/e7103-nebnext-ultra-ii-dna-library-prep-with-sample-purification-beads) (better for older herbarium specimens). We can mix and match depending on your samples.
+When you are ready to send samples, we will need at least 25 ng/µL in at least 4 µL of elution buffer (preferably water). We will send you a sample sheet to keep track of your submission, and we would also need to know whether you would like us to use the [Fragmentase](https://www.neb.com/en-us/products/e6177-nebnext-ultra-ii-fs-dna-library-prep-with-sample-purification-beads) version of the NEB protocol (enzymatic shearing DNA to ~ 500 bp, better for high-molecular weight DNA) or the [non-Fragmentase version](https://www.neb.com/en-us/products/e7103-nebnext-ultra-ii-dna-library-prep-with-sample-purification-beads) (better for older herbarium specimens). We can mix and match depending on your samples.
 
 Samples can be mailed to us at Texas Tech University using the address above. We can accept samples in either tubes or well-sealed plates. Dry ice is not typically neccessary, but an ice pack or two can be helpful especially if shipping in the summer.
 

@@ -1,6 +1,6 @@
 ---
 layout: project
-title: "Targeted Sequencing"
+title: "Herbariomics"
 tagline: "Herbarium Phylogenetics"
 handle: mossmatters
 image: /assets/images/herbarium/portulaca_studhalter_1925.jpg

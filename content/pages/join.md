@@ -14,15 +14,13 @@ tags: []
 
 The Johnson Lab is accepting applicants at all levels! Our lab is broadly interested in plant phylogenomics-- using the phylogeny to ask questions about the evolution of plant genomes. We are interested in any group of plants, but we often work with bryophytes. As a result of often working on non-model organisms, we are frequently adapting existing bioinformatics tools to work more efficiently for non-model organisms. 
 
-Prospective scholars at all levels should check out our [Publications](/papers) and [Projects](/projects) pages to get an idea of the current research going on in the lab. Applicants of diverse backgrounds are particularly encouraged to apply, including women and members of underrepresented minority groups. Texas Tech [recently received designation as a Hispanic Serving Institution](http://today.ttu.edu/posts/2017/09/hispanic-serving-institution), and we welcome Hispanic scholars at all levels!
+Prospective scholars at all levels should check out our [Publications](/papers/) and [Projects](/projects/) pages to get an idea of the current research going on in the lab. Applicants of diverse backgrounds are particularly encouraged to apply, including women and members of underrepresented minority groups.
 
-All members of the Johnson Lab are expected to follow the [Code of Conduct]({% post_url protocols/2018-08-01-JohnsonLabCodeofConduct %}) and should review the [Lab Expectations]({% post_url protocols/2021-08-09-Setting-Expectations %}) document.
+All members of the Johnson Lab are expected to follow the [Code of Conduct]({filename}/protocols/_posts/2018-08-01-JohnsonLabCodeofConduct.md) and should review the [Lab Expectations]({filename}/protocols/_posts/2021-08-09-Setting-Expectations.md) document.
 
 ## Postdoctoral fellows
 
-**Opening in Bioinformatics Methods Development, October 2022**: [Click here for more details and how to apply.]({% post_url posts/2022-10-04-PostdocFDABAA %})
-
-We are also willing to sponsor potential post-doctoral fellows through programs such as the [National Science Foundation Postdoctoral Fellows in Biology](https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=503622&org=NSF), the [Ford Foundation](http://sites.nationalacademies.org/pga/fordfellowships/pga_047960) or the [L'Oreal Women in Science](http://www.lorealusa.com/csr-commitments/the-l%E2%80%99or%C3%A9al-corporate-foundation/science/l%E2%80%99or%C3%A9al-usa-for-women-in-science-program) fellowship programs. 
+We are willing to sponsor potential post-doctoral fellows through programs such as the [National Science Foundation Postdoctoral Fellows in Biology](https://www.nsf.gov/funding/pgm_summ.jsp?pims_id=503622&org=NSF), the [Ford Foundation](http://sites.nationalacademies.org/pga/fordfellowships/pga_047960) or the [L'Oreal Women in Science](http://www.lorealusa.com/csr-commitments/the-l%E2%80%99or%C3%A9al-corporate-foundation/science/l%E2%80%99or%C3%A9al-usa-for-women-in-science-program) fellowship programs. 
 
 Prospective post-docs should send a cover letter that includes the names and contacts for three references and a short statement of research interests, along with a current CV to matt.johnson<span style="display:none">obfuscate</span>@ttu.edu
 
@@ -31,7 +29,7 @@ Prospective post-docs should send a cover letter that includes the names and con
 
 The Johnson Lab is accepting undergraduate students interested in any of our research projects. Student projects generally fall into three areas:
  
-* Working with specimens in the [E.L. Reed Herbarium](/herbarium).
+* Working with specimens in the [E.L. Reed Herbarium](/herbarium/).
 * Laboratory projects (DNA extraction, PCR, electrophoresis).
 * Bioinformatics projects (working with high-throughput DNA sequencing data).
 
@@ -61,9 +59,7 @@ Interested students should contact me (matt.johnson<span style="display:none">ob
 
 ## Graduate students
 
-The lab is currently not accepting graduate students for both the Masters and Doctoral track. Students interested in the interface between plant evolution and genomics or the development of new bioinformatics methods for phylogenomics, are encouraged to apply. 
-
-Students interested in applying should review the "[Potential Graduate Student Projects]({% post_url projects/2022-05-01-PotentialGraduateProjects %})" page, and fill out the [Prospective Student](https://forms.gle/H2c4uY4qF3a9sfnYA) form. Typically students will apply October - December to begin their graduate program the following fall. We do not typically accept students who wish to begin in the spring semester.
+The lab is currently not accepting graduate students for both the Masters and Doctoral track. 
 
 More information about applying to grad school at Texas Tech can be found on the [TTU Biology Website](http://www.depts.ttu.edu/biology/Graduate/graduatestudies.php). The Department of Biological Sciences supports graduate students through Teaching Assistant positions (TAs) during the fall and spring semesters. These TA positions are guaranteed for Master's students for 3 years and for Doctoral students for 5 years. Additional funding, including summer TA and RA support, is contingent upon availability of external grants. You can see how the PhD stipend at Texas Tech compares to other schools using [this web app](https://rhettrautsaw.app/shiny/BiologyPhDStipends/) made by Shelly Gaynor and Rhett Rautsaw.
 

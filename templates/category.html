@@ -303,8 +303,58 @@
       </div>
     </article>
 
+     {% elif category.name in ['research', 'projects'] %}
+    <!-- Dedicated layout for Projects / Research with prominent titles and full-paragraph previews -->
+    <article class="post">
+      <div class="inner">
+        <section class="post-content">
+          {% set project_list = articles_page.object_list if articles_page is defined else articles %}
+          {% for article in project_list %}
+            <div style="padding: 2.25rem 0; border-bottom: 1px solid #e5e5e5;">
+              <h2 style="font-size: 2.5rem; line-height: 1.25; margin: 0 0 0.75rem 0; font-weight: 700;">
+                <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+              </h2>
+
+              {% if article.image %}
+                <img src="{{ SITEURL }}{{ article.image }}"
+                     alt="{{ article.title }}"
+                     style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 6px; margin: 0.75rem 0 1.25rem 0;">
+              {% endif %}
+
+              <p style="font-size: 1.65rem; line-height: 1.65; color: #333; margin: 0 0 1rem 0;">
+                {{ article.content | striptags | truncate(1000) }}
+              </p>
+
+              <p style="font-size: 1.5rem; margin: 0;">
+                <a href="{{ SITEURL }}/{{ article.url }}" style="font-weight: 600;">Read more &rarr;</a>
+              </p>
+            </div>
+          {% endfor %}
+
+          {% if articles_page is defined and articles_paginator.num_pages > 1 %}
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2.5rem; padding-top: 1.5rem; font-size: 1.5rem;">
+              <div style="flex: 1; text-align: left;">
+                {% if articles_page.has_previous() %}
+                  <a href="{{ SITEURL }}/{{ articles_previous_page.url }}" style="font-weight: 600;">&larr; Newer Projects</a>
+                {% endif %}
+              </div>
+              <div style="flex: 1; text-align: center; color: #666;">
+                Page {{ articles_page.number }} of {{ articles_paginator.num_pages }}
+              </div>
+              <div style="flex: 1; text-align: right;">
+                {% if articles_page.has_next() %}
+                  <a href="{{ SITEURL }}/{{ articles_next_page.url }}" style="font-weight: 600;">Older Projects &rarr;</a>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        </section>
+      </div>
+    </article>
+
+   
    {% else %}
-    <!-- Blog, Research, Protocols, Herbarium (matching the Papers page style) -->
+    <!-- Blog, Protocols, Herbarium (matching the Papers page style) -->
     <article class="post">
       <div class="inner">
         <section class="post-content">

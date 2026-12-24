@@ -20,4 +20,4 @@ Yanni had several opportunities for post-docs, but ultimately chose to move to N
 
 Congratulations Dr. Chen, and good luck on the next part of your adventure!
 
-![a](/assets/images/blog/yanni-phd.jpeg){:class="img-responsive"}{:class="img-responsive"}
+![a](/assets/images/blog/yanni-phd.jpeg){:class="img-responsive"}

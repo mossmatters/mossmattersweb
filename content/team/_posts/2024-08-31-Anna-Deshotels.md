@@ -1,6 +1,6 @@
 ---
 layout: member
-title: Anna Deshotels
+title: Anna DesHotels
 position: PhD Student
 handle: annadeshotels
 email: annadesh@ttu.edu

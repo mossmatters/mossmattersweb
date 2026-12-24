@@ -3,9 +3,9 @@ layout: project
 title: "Potential Graduate Projects"
 author_handle: mossmatters
 image: /assets/images/projects/2022ad.png
-category: research
+category: 
 homepage: false
-published: true
+published: false
 ---
 
 # Potential Graduate Student Projects

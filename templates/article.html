@@ -196,7 +196,7 @@
                 {% if article.github %}
                   <p>
                     {% if article.github %}
-                      <a href="https://github.com{{ article.github }}" target="_blank">[GitHub]</a>
+                      <a href="{{ article.github }}" target="_blank">[GitHub]</a>
                     {% endif %}
                   </p>
                 {% endif %}
@@ -236,10 +236,10 @@
               </p>
               <p class="paper-article-links">
                 {% if article.doi %}
-                  <a href="https://doi.org{{ article.doi }}" target="_blank">[DOI: {{ article.doi }}]</a>
+                  <a href="https://doi.org/{{ article.doi }}" target="_blank">[DOI: {{ article.doi }}]</a>
                 {% endif %}
                 {% if article.github %}
-                  <a href="https://github.com{{ article.github }}" target="_blank">[GitHub Code]</a>
+                  <a href="{{ article.github }}" target="_blank">[GitHub Code]</a>
                 {% endif %}
                 {% if article.pdf %}
                   <a href="{{ SITEURL }}{{ article.pdf }}" target="_blank">[PDF]</a>

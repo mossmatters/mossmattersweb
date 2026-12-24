@@ -1,0 +1,4 @@
+pelican>=4.9.1
+markdown>=3.5
+pelican-yaml-metadata>=2.1.2
+git+https://github.com

@@ -4,7 +4,7 @@
 AUTHOR = 'Matt Johnson'
 SITENAME = 'Mossmatters Lab'
 SITESUBTITLE = 'Plant Evolutionary Genomics & Bryophyte Biology'
-SITEURL = ''  # Leave blank for local development; set to 'https://mossmatters.com' in publishconf.py
+SITEURL = 'https://mossmatters.com'  # Leave blank for local development; set to 'https://mossmatters.com' in publishconf.py
 
 PATH = 'content'
 TIMEZONE = 'America/Chicago'
